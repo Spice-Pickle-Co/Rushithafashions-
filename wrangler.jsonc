@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rushithafashions",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for /shop, /profile, /product/… so refreshing or sharing a link works.
+    "not_found_handling": "single-page-application"
+  }
+}
