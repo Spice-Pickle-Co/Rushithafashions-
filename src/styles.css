@@ -259,6 +259,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0 0 .4em; }
   .burger { display: inline-flex; }
   .logo svg { height: 54px; }
   .header-icons { right: 8px; gap: 0; }
+  .header-main { padding: 6px 10px; }
+  .logo svg { transform: translateX(-1px); } /* centred, nudged 1px left */
   .nav { display: none; }
   .nav.open { display: block; }
   .nav ul { flex-direction: column; padding: 0; }

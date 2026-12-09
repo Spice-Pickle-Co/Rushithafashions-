@@ -1,32 +1,24 @@
 import Logo from './Logo';
 import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { OCCASIONS, COLOURS } from '../data/products';
 import { useCategories } from '../context/ProductsContext';
 
 const PRICES = [['Under ₹999', '0-999'], ['₹1,000 – ₹1,999', '1000-1999'], ['₹2,000 – ₹2,999', '2000-2999'], ['Premium ₹3,000+', '3000-99999']];
-const POPULAR = ['Banarasi', 'Kanjivaram', 'Wedding', 'Kalamkari', 'Party'];
 
 export default function Header() {
   const { count, wishlist, setDrawerOpen, profile } = useCart();
-  const [q, setQ] = useState('');
-  const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaClosed, setMegaClosed] = useState(false); // hide mega menu after a pick until the pointer leaves
-  const nav = useNavigate();
   const CRAFTS = useCategories();
-  const go = (term) => { nav(`/shop?q=${encodeURIComponent(term)}`); setSearchOpen(false); setQ(''); setMenuOpen(false); };
 
   return (
     <header className="header">
       <div className="header-main container">
         <button className="icon-btn burger" aria-label="Menu" onClick={() => setMenuOpen((o) => !o)}>☰</button>
-        <Link to="/" className="logo"><Logo tagline={false} /></Link>
+        <Link to="/" className="logo"><Logo /></Link>
         <div className="header-icons">
-          <button className="icon-btn" aria-label="Search" onClick={() => setSearchOpen((o) => !o)}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </button>
           <Link to="/profile" className="icon-btn" aria-label="My profile" title={profile.name || 'My profile'}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
           </Link>
@@ -40,16 +32,6 @@ export default function Header() {
           </button>
         </div>
       </div>
-
-      {searchOpen && (
-        <div className="search-panel container">
-          <form onSubmit={(e) => { e.preventDefault(); if (q.trim()) go(q.trim()); }}>
-            <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search sarees, crafts, colours…" />
-            <button className="btn">Search</button>
-          </form>
-          <div className="popular">Popular: {POPULAR.map((p) => <button key={p} onClick={() => go(p)}>{p}</button>)}</div>
-        </div>
-      )}
 
       <nav className={`nav ${menuOpen ? 'open' : ''}`} onClick={(e) => e.target.closest('a') && setMenuOpen(false)}>
         <ul className="container">

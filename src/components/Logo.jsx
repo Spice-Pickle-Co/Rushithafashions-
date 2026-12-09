@@ -92,7 +92,7 @@ export default function Logo({ variant = 'full', tone = 'dark', tagline = true, 
       {tagline && (
         <text x="320" y="214" textAnchor="middle" fill={taglineColor}
           style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 15, fontWeight: 600, letterSpacing: 7 }}>
-          HANDPICKED SAREES
+          SAREES &amp; BOUTIQUE
         </text>
       )}
     </svg>
