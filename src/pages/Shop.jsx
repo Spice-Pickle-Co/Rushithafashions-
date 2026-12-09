@@ -1,13 +1,14 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CRAFTS, OCCASIONS, COLOURS, coloursOf } from '../data/products';
-import { useProducts } from '../context/ProductsContext';
+import { OCCASIONS, COLOURS, coloursOf } from '../data/products';
+import { useProducts, useCategories } from '../context/ProductsContext';
 import ProductCard from '../components/ProductCard';
 
 const PRICES = [['Under ₹999', '0-999'], ['₹1,000 – ₹1,999', '1000-1999'], ['₹2,000 – ₹2,999', '2000-2999'], ['₹3,000+', '3000-99999']];
 
 export default function Shop() {
   const { products } = useProducts();
+  const CRAFTS = useCategories();
   const [params, setParams] = useSearchParams();
   const get = (k) => params.get(k) || '';
   const set = (k, v) => { const n = new URLSearchParams(params); v && get(k) !== v ? n.set(k, v) : n.delete(k); setParams(n); };

@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import AnnouncementBar from './components/AnnouncementBar';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -16,6 +16,9 @@ import OrderPlaced from './pages/OrderPlaced';
 import Profile from './pages/Profile';
 import { useProducts } from './context/ProductsContext';
 import { STORE } from './config';
+
+// The admin panel is a separate chunk: shoppers never download it.
+const AdminApp = lazy(() => import('./pages/admin/AdminApp'));
 
 export default function App() {
   const { loading } = useProducts();
@@ -46,6 +49,10 @@ export default function App() {
   }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; }, []);
+
+  if (pathname.startsWith('/admin')) {
+    return <Suspense fallback={<div className="container empty"><p>Loading…</p></div>}><AdminApp /></Suspense>;
+  }
   return (
     <>
       <AnnouncementBar />

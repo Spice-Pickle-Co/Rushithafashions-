@@ -1,7 +1,7 @@
 import Logo from '../components/Logo';
 import { Link } from 'react-router-dom';
-import { CRAFTS, COLOURS } from '../data/products';
-import { useProducts } from '../context/ProductsContext';
+import { COLOURS } from '../data/products';
+import { useProducts, useCategories } from '../context/ProductsContext';
 import ProductCard from '../components/ProductCard';
 import SareeArt from '../components/SareeArt';
 
@@ -26,6 +26,7 @@ const OCCASION_TILES = [
 
 export default function Home() {
   const { products } = useProducts();
+  const CRAFTS = useCategories();
   const byBadge = (b) => products.filter((p) => p.badge === b);
   const newest = [...products].sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
   return (

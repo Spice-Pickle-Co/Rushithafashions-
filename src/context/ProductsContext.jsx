@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { supabase, supabaseEnabled } from '../lib/supabase';
-import { products as sample, COLOURS } from '../data/products';
+import { products as sample, COLOURS, CRAFTS } from '../data/products';
 
 const ProductsContext = createContext({ products: sample, loading: false, error: null });
 
@@ -48,3 +48,9 @@ export function ProductsProvider({ children }) {
 }
 
 export const useProducts = () => useContext(ProductsContext);
+
+/** Shop categories: the standard crafts, plus any new category an admin has created. */
+export function useCategories() {
+  const { products } = useProducts();
+  return useMemo(() => [...CRAFTS, ...[...new Set(products.map((p) => p.craft))].filter((c) => !CRAFTS.includes(c)).sort()], [products]);
+}

@@ -2,7 +2,8 @@ import Logo from './Logo';
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { CRAFTS, OCCASIONS, COLOURS } from '../data/products';
+import { OCCASIONS, COLOURS } from '../data/products';
+import { useCategories } from '../context/ProductsContext';
 
 const PRICES = [['Under ₹999', '0-999'], ['₹1,000 – ₹1,999', '1000-1999'], ['₹2,000 – ₹2,999', '2000-2999'], ['Premium ₹3,000+', '3000-99999']];
 const POPULAR = ['Banarasi', 'Kanjivaram', 'Wedding', 'Kalamkari', 'Party'];
@@ -14,6 +15,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaClosed, setMegaClosed] = useState(false); // hide mega menu after a pick until the pointer leaves
   const nav = useNavigate();
+  const CRAFTS = useCategories();
   const go = (term) => { nav(`/shop?q=${encodeURIComponent(term)}`); setSearchOpen(false); setQ(''); setMenuOpen(false); };
 
   return (
